@@ -1,58 +1,186 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistema de Rifa - Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Certamen 2 - PHP y Servicios Web
 
-## About Laravel
+Universidad de Playa Ancha
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Facultad de Ingeniería
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Departamento de Ciencia de Datos e Informática
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Descripción
 
-## Learning Laravel
+Sistema de administración de rifas desarrollado mediante Laravel, utilizando la arquitectura MVC (Modelo-Vista-Controlador).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Este proyecto corresponde a la migración del sistema desarrollado anteriormente en PHP nativo, conservando sus funcionalidades y diseño visual e incorporando los mecanismos de autenticación de Laravel y JWT.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Tecnologías utilizadas
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- PHP 8.4
+- Laravel 13
+- Composer
+- Blade
+- Tailwind CSS
+- JavaScript
+- SQLite
+- Archivos JSON
+- JWT Authentication
+- Postman
+- Git y GitHub
 
-## Agentic Development
+## Funcionalidades web
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- Inicio de sesión mediante Laravel.
+- CAPTCHA matemático aleatorio.
+- Protección de rutas mediante middleware.
+- Panel de administración.
+- Reserva de 100 números de rifa.
+- Eliminación de reservas.
+- Persistencia de información.
+- Cálculo automático del total de reservas.
+- Búsqueda de participantes.
+- Carga de comprobantes PDF, JPG y PNG.
+- Visualización protegida de comprobantes.
+- Cierre de sesión.
 
-```bash
-composer require laravel/boost --dev
+## Funcionalidades API REST
 
-php artisan boost:install
-```
+- Autenticación mediante JWT.
+- Listado de participantes.
+- Listado de premios.
+- Registro de participantes.
+- Actualización de participantes.
+- Eliminación de participantes.
+- Validación de números de rifa repetidos.
+- Invalidación del token al cerrar sesión.
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Arquitectura MVC
 
-## Contributing
+El proyecto separa las responsabilidades mediante:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- Modelos: administración y procesamiento de datos.
+- Vistas: interfaces de usuario mediante Blade.
+- Controladores: procesamiento de solicitudes.
+- Rutas: definición de los servicios web y API.
+- Middleware: protección de rutas.
+- Servicios: lectura y escritura de archivos JSON.
 
-## Code of Conduct
+## Almacenamiento
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+SQLite se utiliza para almacenar usuarios, sesiones y caché.
 
-## Security Vulnerabilities
+Los participantes, premios y reservas se almacenan mediante archivos JSON privados.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Los comprobantes se almacenan en una carpeta privada y requieren autenticación para su visualización.
 
-## License
+## Requisitos de instalación
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- PHP 8.3 o superior, compatible con las dependencias instaladas.
+- Composer.
+- Git.
+- Extensiones PHP requeridas por Laravel, incluyendo Sodium y PDO SQLite.
+
+## Instalación
+
+1. Clonar el repositorio:
+
+   `git clone https://github.com/Sebaharu/-proyecto_rifa_laravel.git`
+
+2. Ingresar al proyecto:
+
+   `cd -proyecto_rifa_laravel`
+
+3. Instalar las dependencias:
+
+   `composer install`
+
+4. Crear el archivo .env a partir de .env.example.
+
+   En PowerShell:
+
+   `Copy-Item .env.example .env`
+
+5. Generar la clave de Laravel:
+
+   `php artisan key:generate`
+
+6. Crear la base de datos SQLite si no existe.
+
+   En PowerShell:
+
+   `if (!(Test-Path database/database.sqlite)) { New-Item -ItemType File database/database.sqlite }`
+
+7. Ejecutar las migraciones:
+
+   `php artisan migrate`
+
+8. Crear el usuario de prueba:
+
+   `php artisan db:seed --class=UsuarioSeeder`
+
+9. Inicializar los archivos JSON:
+
+   `php artisan rifa:inicializar`
+
+10. Generar la clave JWT:
+
+    `php artisan jwt:secret`
+
+11. Limpiar la configuración almacenada:
+
+    `php artisan config:clear`
+
+12. Iniciar el servidor:
+
+    `php artisan serve`
+
+## Acceso al sistema
+
+URL: http://127.0.0.1:8000
+
+Credenciales de demostración:
+
+- Usuario: userupla
+- Contraseña: upla123
+
+Estas credenciales se utilizan exclusivamente con fines académicos.
+
+## Endpoints API REST
+
+| Método | Endpoint | Autenticación JWT |
+|---|---|---|
+| GET | /api/estado | No |
+| POST | /api/login | No |
+| GET | /api/usuario | Sí |
+| GET | /api/participantes | Sí |
+| GET | /api/premios | Sí |
+| POST | /api/participantes | Sí |
+| PUT | /api/participantes/{id} | Sí |
+| DELETE | /api/participantes/{id} | Sí |
+| POST | /api/logout | Sí |
+
+Las solicitudes protegidas deben incluir el encabezado Authorization con un Bearer Token válido.
+
+Se recomienda realizar las pruebas mediante Postman utilizando el encabezado Accept: application/json.
+
+## Seguridad
+
+- Contraseñas almacenadas mediante hash.
+- Protección CSRF en formularios POST web.
+- Autenticación mediante sesiones de Laravel.
+- Autenticación API mediante JWT.
+- Invalidación de tokens.
+- Validación de datos.
+- Validación de tipos y tamaños de archivos.
+- Bloqueo de archivos durante operaciones de escritura.
+- Exclusión de claves secretas y datos privados del repositorio.
+
+## Proyecto anterior
+
+https://github.com/Sebaharu/-proyecto_rifa
+
+## Proyecto académico
+
+Universidad de Playa Ancha.
+
+Asignatura PHP y Servicios Web.
