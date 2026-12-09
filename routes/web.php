@@ -4,11 +4,15 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PanelController;
 use App\Http\Controllers\RifaController;
+use App\Http\Controllers\BusquedaController;
+use App\Http\Controllers\ComprobanteController;
 
+// Ruta principal
 Route::get('/', function () {
     return redirect()->route('login');
 });
 
+// Rutas para usuarios no autenticados
 Route::middleware('guest')->group(function () {
 
     Route::get('/login', [AuthController::class, 'mostrarLogin'])
@@ -20,30 +24,42 @@ Route::middleware('guest')->group(function () {
 
 });
 
+// Rutas protegidas
 Route::middleware('auth')->group(function () {
 
+    // Panel principal
     Route::get('/panel', [PanelController::class, 'index'])
         ->name('panel');
 
+    // Cerrar sesion
     Route::post('/salir', [AuthController::class, 'salir'])
         ->name('salir');
 
+    // Sistema de reservas
     Route::get('/rifa', [RifaController::class, 'index'])
         ->name('rifa');
 
     Route::post('/rifa', [RifaController::class, 'gestionar'])
         ->name('rifa.gestionar');
 
-    Route::get('/buscar', function () {
-        return 'Busqueda de participantes en desarrollo';
-    })->name('buscar');
+    // Busqueda de participantes
+    Route::get('/buscar', [BusquedaController::class, 'index'])
+        ->name('buscar');
 
-    Route::get('/subir-comprobante', function () {
-        return 'Carga de comprobantes en desarrollo';
-    })->name('comprobantes.subir');
+    // Formulario de comprobantes
+    Route::get('/subir-comprobante', [ComprobanteController::class, 'mostrarFormulario'])
+        ->name('comprobantes.subir');
 
-    Route::get('/archivos', function () {
-        return 'Visualizacion de comprobantes en desarrollo';
-    })->name('comprobantes.archivos');
+    // Guardar comprobante
+    Route::post('/subir-comprobante', [ComprobanteController::class, 'guardar'])
+        ->name('comprobantes.guardar');
+
+    // Listar comprobantes
+    Route::get('/archivos', [ComprobanteController::class, 'listar'])
+        ->name('comprobantes.archivos');
+
+    // Visualizar comprobante
+    Route::get('/archivos/{nombre}', [ComprobanteController::class, 'ver'])
+        ->name('comprobantes.ver');
 
 });
